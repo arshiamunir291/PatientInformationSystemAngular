@@ -1,0 +1,87 @@
+<mat-card class="form-card">
+  <h2>Add Patient</h2>
+  @if (loading()) {
+  <div class="loading">
+    <mat-spinner></mat-spinner>
+  </div>
+  }
+  @else {
+  <form [formGroup]="form" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName">
+      @if (form.controls.firstName.invalid) {
+      <mat-error>
+        First name is required
+      </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName">
+      @if (form.controls.lastName.invalid) {
+      <mat-error>
+        Last name is required!
+      </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+      @if ( form.controls.email.hasError('email')) {
+      <mat-error>
+        Valid Email is required!
+      </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Gender</mat-label>
+      <mat-select formControlName="gender">
+        <mat-option value="M">Male</mat-option>
+        <mat-option value="F">Female</mat-option>
+        <mat-option value="O">Other</mat-option>
+      </mat-select>
+      @if (form.controls.gender.invalid) {
+      <mat-error>
+        Gender is required!
+      </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>City</mat-label>
+      <input matInput formControlName="city">
+      @if (form.controls.city.invalid) {
+      <mat-error>
+        City is required!
+      </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Phone Number</mat-label>
+      <input matInput formControlName="phoneNumber">
+      @if (form.controls.phoneNumber.invalid) {
+      <mat-error>
+        Phone Number is required!
+      </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Date of Birth</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="dateOfBirth">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      @if (form.controls.dateOfBirth.invalid) {
+      <mat-error>
+        Date of Birth is required!
+      </mat-error>
+      }
+    </mat-form-field>
+  </form>
+  <div class="actions">
+    <button mat-raised-button color="primary" (click)="save()" [disabled]="form.invalid || loading()">
+      Save
+    </button>
+    <button mat-button (click)="back()">Cancel</button>
+  </div>
+}
+</mat-card>

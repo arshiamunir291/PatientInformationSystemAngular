@@ -1,0 +1,22 @@
+.form-card {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+}
