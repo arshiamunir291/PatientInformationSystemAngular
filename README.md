@@ -8,22 +8,22 @@ Full-stack integration of Angular + .NET Core Web API with JWT authentication, s
 
 Login → Backend validates → JWT issued → Stored in Angular → Interceptor attaches token → Backend verifies on each request
 
-=>  Stack
+=>  Stack =>
 Angular (HttpClient, Interceptors, Services)
 ASP.NET Core Web API
 JWT Authentication
 
-=> Frontend
+=> Frontend =>
 Services handle all API calls
 Interceptor adds JWT token automatically
 API base URL managed in services
 
-=>Backend
+=>Backend =>
 JWT authentication enabled
 [Authorize] protects patient APIs
 Standard REST CRUD endpoints
 
-=> APIs
+=> APIs =>
 POST   /api/auth/login
 GET    /api/patients
 POST   /api/patients
